@@ -52,9 +52,9 @@ for (const f of files) {
   if (/<script\b/i.test(html)) errors.push(`${rel}: contains a <script>`);
   // the site lives on its own domain; the github.io address only redirects
   // (naming the CNAME target without a scheme is fine)
-  if (/https?:\/\/nullthrone\.github\.io/.test(html))
+  if (/https?:\/\/t11z\.github\.io/.test(html))
     errors.push(
-      `${rel}: references nullthrone.github.io instead of the custom domain`,
+      `${rel}: references t11z.github.io instead of the custom domain`,
     );
 
   for (const m of html.matchAll(

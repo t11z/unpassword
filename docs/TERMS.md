@@ -1,14 +1,14 @@
 # Terms of Service
 
-_Last updated: 2026-10-06_
+_Last updated: 2026-12-08_
 
-These terms apply to the use of unpassword, which consists of the web application at `https://unpassword.nullthrone.xyz/app/` and the unpassword Gmail add-on. unpassword is provided by Thomas Sprock (Nullthrone), see the [imprint](IMPRINT.md).
+These terms apply to the use of unpassword, which consists of the web application at `https://unpassword.tsprock.dev/app/` and the unpassword Gmail add-on. unpassword is provided by Thomas Sprock, see the [imprint](IMPRINT.md).
 
 ## 1. The service
 
 unpassword removes the password protection of PDF, Office and ZIP files in your browser, using a password you supply. It is free of charge.
 
-The source code is published under the [MIT License](https://github.com/nullthrone/unpassword/blob/main/LICENSE). The license governs the code. These terms govern the hosted service.
+The source code is published under the [MIT License](https://github.com/t11z/unpassword/blob/main/LICENSE). The license governs the code. These terms govern the hosted service.
 
 ## 2. Permitted use
 

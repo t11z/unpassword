@@ -1,12 +1,12 @@
 # Privacy policy
 
-_Last updated: 2026-10-06_
+_Last updated: 2026-12-08_
 
 unpassword is designed so that its provider cannot access your data.
 
 ## Controller
 
-Thomas Sprock, Am Kleikamp 26, 31319 Sehnde, Germany. Email: [github@nullthrone.xyz](mailto:github@nullthrone.xyz). See also the [imprint](IMPRINT.md).
+Thomas Sprock, Am Kleikamp 26, 31319 Sehnde, Germany. Email: [alfred@tsprock.dev](mailto:alfred@tsprock.dev). See also the [imprint](IMPRINT.md).
 
 ## What unpassword processes
 
@@ -27,7 +27,7 @@ unpassword's use of information received from Google APIs adheres to the [Google
 
 ## Hosting
 
-This website and the web app are static files at `unpassword.nullthrone.xyz`, served by GitHub Pages, operated by GitHub, Inc., USA. To deliver the pages, GitHub processes technical access data: IP address, time, requested file and browser identification. GitHub may store this data in server logs. The logs contain no file content and no passwords. The legal basis is Art. 6(1)(f) GDPR, our legitimate interest in delivering the site securely. Details are in the [GitHub General Privacy Statement](https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement).
+This website and the web app are static files at `unpassword.tsprock.dev`, served by GitHub Pages, operated by GitHub, Inc., USA. To deliver the pages, GitHub processes technical access data: IP address, time, requested file and browser identification. GitHub may store this data in server logs. The logs contain no file content and no passwords. The legal basis is Art. 6(1)(f) GDPR, our legitimate interest in delivering the site securely. Details are in the [GitHub General Privacy Statement](https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement).
 
 The documentation pages contain no scripts. The web app loads scripts only from this site, and from Google only when you choose to use Google Drive.
 
@@ -49,4 +49,4 @@ Remove unpassword's access at <https://myaccount.google.com/permissions>. Files 
 
 ## Contact
 
-Email [github@nullthrone.xyz](mailto:github@nullthrone.xyz), or open an issue at <https://github.com/nullthrone/unpassword/issues>.
+Email [alfred@tsprock.dev](mailto:alfred@tsprock.dev), or open an issue at <https://github.com/t11z/unpassword/issues>.

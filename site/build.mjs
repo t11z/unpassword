@@ -16,8 +16,8 @@ import { parseArgs } from "node:util";
 import { Marked } from "marked";
 
 const ROOT = join(import.meta.dirname, "..");
-const REPO = "https://github.com/nullthrone/unpassword";
-export const SITE_URL = "https://unpassword.nullthrone.xyz/";
+const REPO = "https://github.com/t11z/unpassword";
+export const SITE_URL = "https://unpassword.tsprock.dev/";
 
 const { values: args } = parseArgs({
   options: { out: { type: "string" }, app: { type: "string" } },

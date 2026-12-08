@@ -55,7 +55,7 @@ describe('guardrails', () => {
           u,
         ) &&
         !/^https:\/\/schemas\.(microsoft|openxmlformats)\.(com|org)\//.test(u) &&
-        u !== 'https://github.com/nullthrone/unpassword',
+        u !== 'https://github.com/t11z/unpassword',
     );
     expect(foreign).toEqual([]);
   });

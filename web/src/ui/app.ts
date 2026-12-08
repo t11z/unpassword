@@ -11,7 +11,7 @@ import { UnlockFailed, Unlocker } from '../unlocker';
 import { clear, h } from './dom';
 import { calloutIcon, checkIcon, mark } from './mark';
 
-const REPO = 'https://github.com/nullthrone/unpassword';
+const REPO = 'https://github.com/t11z/unpassword';
 
 /** Deep Field checkbox: native input, drawn box, label text. */
 function checkbox(input: HTMLInputElement, label: string): HTMLElement {

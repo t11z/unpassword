@@ -6,26 +6,26 @@ The web app and the Gmail add-on must belong to the **same Google Cloud project*
 
 | | Value |
 |---|---|
-| Site | `https://unpassword.nullthrone.xyz/` |
-| Web app | `https://unpassword.nullthrone.xyz/app/` |
-| Authorized domain | `nullthrone.xyz` |
-| Developer contact | `github@nullthrone.xyz` |
+| Site | `https://unpassword.tsprock.dev/` |
+| Web app | `https://unpassword.tsprock.dev/app/` |
+| Authorized domain | `tsprock.dev` |
+| Developer contact | `alfred@tsprock.dev` |
 
 ## 1. Domain
 
 The site runs on GitHub Pages under its own domain. Google verifies the ownership of every domain the OAuth consent screen names, so it must be a domain you control. `github.io` does not qualify.
 
-1. **DNS (GoDaddy → nullthrone.xyz → DNS):** add a `CNAME` record with name `unpassword` and value `nullthrone.github.io`. Do not add A records or forwarding for the subdomain.
-2. **GitHub domain verification:** in GitHub, open organization *nullthrone* → *Settings* → *Pages* → *Add a domain* and enter `nullthrone.xyz`. Add the TXT record GitHub shows (`_github-pages-challenge-nullthrone`) at GoDaddy, then click *Verify*. This protects all subdomains from takeover.
+1. **DNS (Vercel → Domains → tsprock.dev → DNS Records):** add a `CNAME` record with name `unpassword` and value `t11z.github.io`. Do not add A records or redirects for the subdomain.
+2. **GitHub domain verification:** in GitHub, open your account *Settings* → *Pages* → *Add a domain* and enter `tsprock.dev`. Add the TXT record GitHub shows (`_github-pages-challenge-t11z`) at Vercel, then click *Verify*. This protects all subdomains from takeover.
 3. **Repository:** in *Settings* → *Pages*:
    - set *Source* to **GitHub Actions**;
-   - set *Custom domain* to `unpassword.nullthrone.xyz`;
+   - set *Custom domain* to `unpassword.tsprock.dev`;
    - enable **Enforce HTTPS** once it becomes available.
 
-   With an Actions deployment, no `CNAME` file is needed; GitHub uses this setting. The old `nullthrone.github.io/unpassword/` address redirects.
-4. **Google Search Console:** add a *Domain* property `nullthrone.xyz` and add the `google-site-verification=…` TXT record with name `@` at GoDaddy. Use an account that is owner or editor of the Cloud project.
+   With an Actions deployment, no `CNAME` file is needed; GitHub uses this setting. The `t11z.github.io/unpassword/` address redirects.
+4. **Google Search Console:** add a *Domain* property `tsprock.dev` and add the `google-site-verification=…` TXT record with name `@` at Vercel. Use an account that is owner or editor of the Cloud project.
 
-*"Domain is not eligible for HTTPS at this time"*: GitHub has not issued the certificate yet. This usually takes minutes to an hour. If it persists, remove the custom domain, wait a minute and enter it again; this starts a new certificate request. Check that `dig unpassword.nullthrone.xyz CNAME +short` returns `nullthrone.github.io.`.
+*"Domain is not eligible for HTTPS at this time"*: GitHub has not issued the certificate yet. This usually takes minutes to an hour. If it persists, remove the custom domain, wait a minute and enter it again; this starts a new certificate request. Check that `dig unpassword.tsprock.dev CNAME +short` returns `t11z.github.io.`.
 
 ## 2. Google Cloud project
 
@@ -39,13 +39,13 @@ In *Google Auth Platform* (OAuth consent screen), fill in *Branding*, *Audience*
 | Field | Value |
 |---|---|
 | App name | `unpassword` (must match the Marketplace listing exactly) |
-| User support email | `github@nullthrone.xyz` |
+| User support email | `alfred@tsprock.dev` |
 | App logo | `brand/icon-128.png` |
-| Application home page | `https://unpassword.nullthrone.xyz/` |
-| Privacy policy | `https://unpassword.nullthrone.xyz/privacy/` |
-| Terms of service | `https://unpassword.nullthrone.xyz/terms/` |
-| Authorized domains | `nullthrone.xyz` |
-| Developer contact | `github@nullthrone.xyz` |
+| Application home page | `https://unpassword.tsprock.dev/` |
+| Privacy policy | `https://unpassword.tsprock.dev/privacy/` |
+| Terms of service | `https://unpassword.tsprock.dev/terms/` |
+| Authorized domains | `tsprock.dev` |
+| Developer contact | `alfred@tsprock.dev` |
 | Audience | External, then *Publish app* to move to production |
 
 Add exactly these scopes, no more. The same list goes into the Marketplace SDK (step 8); Google rejects the listing when the two differ, or when the Apps Script project requests a scope that is missing here.
@@ -66,10 +66,10 @@ At runtime each part requests only what it uses: the web app `drive.file`, the a
 ## 4. Credentials
 
 1. **OAuth client ID** of type *Web application*:
-   - Authorized JavaScript origin: `https://unpassword.nullthrone.xyz`
+   - Authorized JavaScript origin: `https://unpassword.tsprock.dev`
    - This value is `GOOGLE_CLIENT_ID`.
 2. **API key:**
-   - Application restriction *HTTP referrers*: `https://unpassword.nullthrone.xyz/*`. The app sends only its origin as referrer (`strict-origin`).
+   - Application restriction *HTTP referrers*: `https://unpassword.tsprock.dev/*`. The app sends only its origin as referrer (`strict-origin`).
    - API restriction: *Google Picker API* only.
    - This value is `GOOGLE_API_KEY`.
 3. In the repository, under *Settings* → *Secrets and variables* → *Actions* → **Variables**, add `GOOGLE_CLIENT_ID`, `GOOGLE_API_KEY` and `GOOGLE_APP_ID`.
@@ -115,7 +115,7 @@ clasp push
 2. *Deploy* → *Test deployments* → *Install*. Open a message with a protected attachment in Gmail and choose *Open in unpassword*. The encrypted copy lands in the Drive folder "unpassword – Eingang", and the web app opens it.
 3. *Deploy* → *New deployment* → type *Add-on*, with a description such as `v1`. This creates a **versioned** deployment; the Marketplace does not accept the HEAD deployment. Note the **deployment ID**.
 
-The add-on's web app URL defaults to `https://unpassword.nullthrone.xyz/app/`. To use another host, set the script property `UNPASSWORD_WEB_URL` and update `openLinkUrlPrefixes` and `logoUrl` in `appsscript.json`.
+The add-on's web app URL defaults to `https://unpassword.tsprock.dev/app/`. To use another host, set the script property `UNPASSWORD_WEB_URL` and update `openLinkUrlPrefixes` and `logoUrl` in `appsscript.json`.
 
 ## 7. OAuth verification (sensitive scope)
 
@@ -169,13 +169,13 @@ Upload the video to YouTube as *Unlisted*, 2–4 minutes long, in English or wit
 | Installation settings | Individual + Admin install |
 | App integrations | **Drive app** and **Google Workspace add-on** |
 | OAuth scopes | Exactly the six scopes from step 3 |
-| Developer information | Nullthrone · Thomas Sprock, `github@nullthrone.xyz`, website `https://unpassword.nullthrone.xyz/` |
+| Developer information | Thomas Sprock, `alfred@tsprock.dev`, website `https://unpassword.tsprock.dev/` |
 
 **Google Workspace add-on:** enter the deployment ID from step 6.
 
 **Drive app:**
 
-1. **Open URL:** `https://unpassword.nullthrone.xyz/app/`. Drive appends `?state={"ids":[…],"action":"open",…}`, which the app reads (`web/src/google/drive.ts` → `launchFileId`).
+1. **Open URL:** `https://unpassword.tsprock.dev/app/`. Drive appends `?state={"ids":[…],"action":"open",…}`, which the app reads (`web/src/google/drive.ts` → `launchFileId`).
 2. **Default MIME types:** `application/pdf`, `application/zip`.
    **Secondary MIME types:** `application/x-zip-compressed`, `application/octet-stream`, `application/x-ole-storage`, `application/vnd.ms-office`, `application/encrypted`, `application/vnd.openxmlformats-officedocument.wordprocessingml.document`, `application/vnd.openxmlformats-officedocument.spreadsheetml.sheet`, `application/vnd.openxmlformats-officedocument.presentationml.presentation`.
    **File extensions:** `pdf`, `zip`, `docx`, `xlsx`, `pptx`, `docm`, `xlsm`, `pptm`.
@@ -194,13 +194,13 @@ Upload the video to YouTube as *Unlisted*, 2–4 minutes long, in English or wit
 | Application icons | `brand/icon-32.png`, `icon-48.png`, `icon-96.png`, `icon-128.png` (transparent background) |
 | Card banner 220 × 140 | `brand/banner-220x140.png` |
 | Screenshots 1280 × 800 | `brand/screenshot-1-pick.png`, `brand/screenshot-2-password.png`, `brand/screenshot-3-result.png` |
-| Terms of service URL | `https://unpassword.nullthrone.xyz/terms/` |
-| Privacy policy URL | `https://unpassword.nullthrone.xyz/privacy/` |
-| Support URL | `https://unpassword.nullthrone.xyz/support/` |
-| Setup / admin documentation | `https://unpassword.nullthrone.xyz/setup/` |
+| Terms of service URL | `https://unpassword.tsprock.dev/terms/` |
+| Privacy policy URL | `https://unpassword.tsprock.dev/privacy/` |
+| Support URL | `https://unpassword.tsprock.dev/support/` |
+| Setup / admin documentation | `https://unpassword.tsprock.dev/setup/` |
 | Pricing | Free |
 
-All graphics, with previews, are on [`/marketplace/`](https://unpassword.nullthrone.xyz/marketplace/). `scripts/render-brand-assets.mjs` generates them from `design/unpassword/`; rerun it after changing the mark or the app's look.
+All graphics, with previews, are on [`/marketplace/`](https://unpassword.tsprock.dev/marketplace/). `scripts/render-brand-assets.mjs` generates them into `design/unpassword/` from the Deep Field glyph (`design/deepfield/`) and tokens; rerun it after changing the glyph, the tint or the app's look.
 
 **Short description** (168 characters):
 
@@ -228,7 +228,7 @@ All graphics, with previews, are on [`/marketplace/`](https://unpassword.nullthr
 >
 > SUPPORTED: PDF (RC4, AES-128, AES-256), DOCX/XLSX/PPTX (ECMA-376 encryption), ZIP (ZipCrypto, AES).
 >
-> Open source under the MIT license: https://github.com/nullthrone/unpassword
+> Open source under the MIT license: https://github.com/t11z/unpassword
 >
 > Google Drive™, Gmail™ and Google Workspace™ are trademarks of Google LLC.
 
