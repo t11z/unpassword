@@ -69,7 +69,7 @@ web/            static web app (Vite + TypeScript, no UI framework)
   e2e/          Playwright tests (local mode, Drive mode with mocked APIs, network assertions)
 gmail-addon/    Apps Script Gmail launcher (never decrypts)
 site/           documentation site for GitHub Pages: renders docs/ and the landing page, no JavaScript
-design/         Nullthrone Design System tokens and fonts (self-hosted), the unpassword mark and its PNG renderings
+design/         Deep Field glyph (copied from t11z/deepfield) and the generated favicon, icons, banner and screenshots
 scripts/        fixture generator, cross-check, brand asset renderer, docs drift check
 docs/           security model, privacy policy, terms, support, imprint, deployment setup
 ```

@@ -1,6 +1,7 @@
 // Builds the unpassword documentation site into ../_site (or --out DIR).
 // Sources: site/index.html (landing page), docs/*.md (rendered into the page
-// template), design/ (tokens, fonts, brand assets). Optionally copies a built
+// template), @t11z/deepfield (tokens, fonts, component styles), design/ (glyph,
+// brand assets). Optionally copies a built
 // web app into <out>/app (--app DIR). The output contains no JavaScript.
 import {
   cpSync,
@@ -115,14 +116,14 @@ function renderMarkdown(src, depth) {
     .replaceAll("</table>", "</table></div>");
 }
 
-/** unpassword mark (small variant) as inline SVG, fills with currentColor. */
-function inlineMark(file, size) {
-  return read(`design/unpassword/${file}`)
-    .replace(/\s*role="img"/, "")
-    .replace(/\s*aria-label="[^"]*"/, "")
+/** Deep Field glyph as inline SVG (ts-glyph, fills with currentColor). */
+function inlineMark(size, cls = "ts-glyph") {
+  const file = size >= 24 ? "mark.svg" : "mark-small.svg";
+  return read(`design/deepfield/${file}`)
+    .replace(/\s(width|height)="[^"]*"/g, "")
     .replace(
       "<svg ",
-      `<svg width="${size}" height="${size}" aria-hidden="true" focusable="false" `,
+      `<svg class="${cls}" width="${size}" height="${size}" aria-hidden="true" focusable="false" `,
     );
 }
 
@@ -142,14 +143,14 @@ export function layout({
   const navHtml = nav
     .map(
       ([href, label]) =>
-        `<a href="${p}${href}"${active === href ? ' aria-current="page"' : ""}>${label}</a>`,
+        `<a class="ts-topbar__link" href="${p}${href}"${active === href ? ' aria-current="page"' : ""}>${label}</a>`,
     )
     .join("");
   const pageTitle = title
     ? `${title} – unpassword`
     : "unpassword – remove passwords you already know";
   return `<!doctype html>
-<html lang="en">
+<html lang="en" data-theme="dark" data-tint="k" data-register="stage">
 <head>
 <meta charset="utf-8">
 <meta http-equiv="Content-Security-Policy" content="${CSP}">
@@ -165,25 +166,21 @@ export function layout({
 <link rel="icon" type="image/png" sizes="32x32" href="${p}brand/icon-32.png">
 <link rel="stylesheet" href="${p}assets/site.css">
 </head>
-<body class="${bodyClass}">
-<a class="skip" href="#content">Skip to content</a>
-<header class="band">
-  <div class="wrap band-inner">
-    <a class="brand" href="${p}">${inlineMark("mark-small.svg", 26)}<span class="wordmark">unpassword</span><span class="byline">by Nullthrone</span></a>
-    <nav class="nav" aria-label="Main">${navHtml}<a class="nav-app" href="${p}app/">Open app</a></nav>
-  </div>
+<body class="ts-canvas ${bodyClass}">
+<a class="skip ts-btn" href="#content">Skip to content</a>
+<header class="ts-topbar wrap">
+  <a class="ts-brand" href="${p}">${inlineMark(18)}unpassword</a>
+  <nav class="ts-topbar__links" aria-label="Main">${navHtml}</nav>
+  <div class="ts-topbar__end"><a class="ts-btn ts-btn--primary ts-compact" href="${p}app/">Open app</a></div>
 </header>
 <main id="content">
 ${body}
 </main>
-<footer class="band footer">
-  <div class="wrap footer-inner">
-    <div class="footer-brand">${inlineMark("mark.svg", 40)}<div><div class="wordmark">unpassword</div><div class="byline">Open source · MIT license · by Nullthrone</div></div></div>
-    <nav class="footer-nav" aria-label="Footer">
-      <a href="${p}privacy/">Privacy</a><a href="${p}terms/">Terms</a><a href="${p}security/">Security</a><a href="${p}setup/">Setup</a><a href="${p}support/">Support</a><a href="${p}imprint/">Imprint</a><a href="${p}marketplace/">Brand assets</a><a href="${REPO}" rel="noopener">Source</a>
-    </nav>
-    <p class="footer-note">© 2026 Nullthrone · Thomas Sprock. Decryption happens in your browser. This site loads no scripts.<br>Google Drive™, Gmail™ and Google Workspace™ are trademarks of Google LLC.</p>
-  </div>
+<footer class="ts-footer wrap">
+  <span class="ts-footer__note">© 2026 Thomas Sprock · MIT license. Decryption happens in your browser. This site loads no scripts.<br>Google Drive™, Gmail™ and Google Workspace™ are trademarks of Google LLC.</span>
+  <nav class="ts-footer__links" aria-label="Footer">
+    <a href="${p}privacy/">Privacy</a><a href="${p}terms/">Terms</a><a href="${p}security/">Security</a><a href="${p}setup/">Setup</a><a href="${p}support/">Support</a><a href="${p}imprint/">Imprint</a><a href="${p}marketplace/">Brand assets</a><a href="${REPO}" rel="noopener">Source</a>
+  </nav>
 </footer>
 </body>
 </html>
@@ -196,10 +193,9 @@ function docPage(doc) {
   const title = m ? m[1].replace(/<[^>]+>/g, "") : doc.route;
   const content = m ? html.replace(m[0], "") : html;
   const body = `<article class="doc wrap-narrow">
-  <p class="eyebrow">${esc(doc.eyebrow)}</p>
+  <div class="ts-kicker">${esc(doc.eyebrow)}</div>
+  <div class="ts-prose">
   <h1>${m ? m[1] : esc(title)}</h1>
-  <div class="double-rule" aria-hidden="true"></div>
-  <div class="prose">
 ${content}
   </div>
 </article>`;
@@ -223,20 +219,20 @@ function marketplacePage() {
     ["screenshot-1-pick.png", "Screenshot 1280 × 800 – choose a file"],
     ["screenshot-2-password.png", "Screenshot 1280 × 800 – enter the password"],
     ["screenshot-3-result.png", "Screenshot 1280 × 800 – result"],
-    ["mark.svg", "Mark (SVG, currentColor)"],
     ["favicon.svg", "Favicon (SVG, light/dark)"],
   ];
   const rows = assets
     .map(
       ([file, label]) =>
-        `<li class="asset"><a href="../brand/${file}"><img src="../brand/${file}" alt="" loading="lazy"></a><span>${label}</span><code>brand/${file}</code></li>`,
+        `<li class="asset"><a href="../brand/${file}"><img src="../brand/${file}" alt="" loading="lazy"></a><span>${label}</span><code class="ts-icode">brand/${file}</code></li>`,
     )
     .join("\n");
   const body = `<section class="wrap doc-wide">
-  <p class="eyebrow">Google Workspace Marketplace</p>
+  <div class="ts-kicker">Google Workspace Marketplace</div>
+  <div class="ts-prose">
   <h1>Brand assets</h1>
-  <div class="double-rule" aria-hidden="true"></div>
-  <p class="lede">Graphics for the Marketplace listing, generated from <code>design/unpassword</code> by <code>scripts/render-brand-assets.mjs</code>. The URLs the listing references are in the <a href="../setup/#9-store-listing">setup guide</a>.</p>
+  <p>Graphics for the Marketplace listing, generated from the Deep Field glyph and tokens by <code>scripts/render-brand-assets.mjs</code>. The URLs the listing references are in the <a href="../setup/#9-store-listing">setup guide</a>.</p>
+  </div>
   <ul class="assets">
 ${rows}
   </ul>
@@ -251,26 +247,11 @@ ${rows}
   });
 }
 
-/** Concatenates design tokens and site styles into one stylesheet (no @import chains). */
+/** Deep Field (unchanged) and the site layout in one stylesheet (no @import chains). */
+const DF = join(import.meta.dirname, "node_modules/@t11z/deepfield/dist");
 function stylesheet() {
-  const files = [
-    "fonts",
-    "colors",
-    "typography",
-    "spacing",
-    "effects",
-    "motion",
-    "base",
-  ];
-  const tokens = files
-    .map((f) =>
-      read(`design/nullthrone/tokens/${f}.css`).replaceAll(
-        "url('../fonts/",
-        "url('fonts/",
-      ),
-    )
-    .join("\n");
-  return `/* Generated by site/build.mjs – edit site/styles/site.css or design/nullthrone/tokens */\n${tokens}\n${read("site/styles/site.css")}`;
+  const df = (f) => readFileSync(join(DF, f), "utf8");
+  return `/* Generated by site/build.mjs from @t11z/deepfield and site/styles/site.css */\n${df("tokens.css")}\n${df("bundle.css")}\n${read("site/styles/site.css")}`;
 }
 
 function write(rel, content) {
@@ -293,20 +274,19 @@ export function build() {
       description: "This page does not exist.",
       depth: 0,
       active: "404", // no navigation item is current
-      body: `<section class="wrap-narrow doc"><p class="eyebrow">404</p><h1>This page does not exist.</h1><div class="double-rule" aria-hidden="true"></div><p class="prose">Go to the <a href="/">overview</a>.</p></section>`,
+      body: `<section class="wrap-narrow doc"><div class="ts-kicker">404</div><div class="ts-prose"><h1>This page does not exist.</h1><p>Go to the <a href="/">overview</a>.</p></div></section>`,
     }).replace(/(href|src)="(?!https?:|\/|#|mailto:)/g, '$1="/'),
   );
 
   write("assets/site.css", stylesheet());
-  cpSync(join(ROOT, "design/nullthrone/fonts"), join(OUT, "assets/fonts"), {
-    recursive: true,
-  });
+  cpSync(join(DF, "fonts"), join(OUT, "assets/fonts"), { recursive: true });
   cpSync(join(ROOT, "design/unpassword/png"), join(OUT, "brand"), {
     recursive: true,
   });
-  for (const f of ["mark.svg", "mark-small.svg", "favicon.svg"]) {
-    cpSync(join(ROOT, "design/unpassword", f), join(OUT, "brand", f));
-  }
+  cpSync(
+    join(ROOT, "design/unpassword/favicon.svg"),
+    join(OUT, "brand/favicon.svg"),
+  );
   write(".nojekyll", "");
 
   if (args.app) {
@@ -319,7 +299,7 @@ export function build() {
 
 function landing() {
   const body = read("site/index.html")
-    .replaceAll("{{MARK}}", inlineMark("mark.svg", 132))
+    .replaceAll("{{MARK}}", inlineMark(180))
     .replaceAll("{{REPO}}", REPO);
   return {
     title: "",

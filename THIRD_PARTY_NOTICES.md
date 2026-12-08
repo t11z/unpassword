@@ -13,8 +13,8 @@ The web app and the documentation site additionally include:
 
 | Component | License | Use |
 |---|---|---|
-| [Jost](https://github.com/indestructible-type/Jost), [Public Sans](https://github.com/uswds/public-sans), [JetBrains Mono](https://github.com/JetBrains/JetBrainsMono) | SIL Open Font License 1.1 (texts in `design/nullthrone/fonts/`) | Typefaces, self-hosted (files taken from Fontsource) |
-| Nullthrone Design System | Nullthrone, used by its owner | Design tokens and brand marks in `design/` |
+| [Deep Field](https://github.com/t11z/deepfield) (`@t11z/deepfield`) | MIT, by the author of unpassword; the glyph in `design/deepfield/` is excluded from the license | Design tokens, component styles and the glyph |
+| [Sora](https://github.com/sora-xor/sora-font), [Hanken Grotesk](https://github.com/marcologous/hanken-grotesk), [IBM Plex Mono](https://github.com/IBM/plex) | SIL Open Font License 1.1 (text in `@t11z/deepfield/dist/fonts/OFL.txt`) | Typefaces, self-hosted, shipped with Deep Field |
 | [marked](https://github.com/markedjs/marked) | MIT | Build-time Markdown rendering of the documentation site (not shipped) |
 
 The test suite additionally contains three sample documents from [msoffcrypto-tool](https://github.com/nolze/msoffcrypto-tool) (MIT): `web/tests/fixtures/office/standard.docx`, `office-agile.docx` and `office-agile.xlsx`.

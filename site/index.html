@@ -1,42 +1,42 @@
-<section class="hero band">
-  <div class="wrap hero-inner">
-    <div class="hero-copy">
-      <p class="eyebrow">Open source · MIT license · by Nullthrone</p>
-      <h1>Remove passwords you already know.</h1>
-      <p class="lede">
-        unpassword removes the password protection of PDF, Office and ZIP files
-        in your browser, so you can archive them under protection you control.
-        The password never leaves your device. Neither does the file.
-      </p>
-      <div class="cta">
-        <a class="button accent" href="app/">Open unpassword</a>
-        <a class="button outline-inverse" href="{{REPO}}" rel="noopener"
-          >Read the source</a
-        >
-      </div>
+<section class="ts-hero" data-theme="dark" data-register="stage">
+  <div class="ts-hero__art">
+    <div class="ts-scene" data-scene="pulsar" data-theme="dark" aria-hidden="true">
+      <div class="ts-scene__fallback">{{MARK}}</div>
     </div>
-    <div class="hero-mark" aria-hidden="true">{{MARK}}</div>
+  </div>
+  <div class="ts-hero__copy">
+    <div class="ts-kicker">Open source · MIT license</div>
+    <h1 class="ts-hero__title">Remove passwords you already know.</h1>
+    <p class="ts-hero__text">
+      unpassword removes the password protection of PDF, Office and ZIP files
+      in your browser, so you can archive them under protection you control.
+      The password never leaves your device. Neither does the file.
+    </p>
+    <div class="ts-hero__actions">
+      <a class="ts-btn ts-btn--primary" href="app/">Open unpassword</a>
+      <a class="ts-btn" href="{{REPO}}" rel="noopener">Read the source</a>
+    </div>
   </div>
 </section>
 
 <section class="facts">
   <div class="wrap facts-inner">
     <div>
-      <span class="fact">No server</span
+      <span class="ts-label">No server</span
       ><span
         >Decryption runs in a web worker on your device. There is no backend to
         trust.</span
       >
     </div>
     <div>
-      <span class="fact">No guessing</span
+      <span class="ts-label">No guessing</span
       ><span
         >One typed password per attempt. Failed attempts slow down and
         lock.</span
       >
     </div>
     <div>
-      <span class="fact">No tracking</span
+      <span class="ts-label">No tracking</span
       ><span
         >No analytics, no cookies, no third-party fonts. This page loads no
         scripts.</span
@@ -46,31 +46,30 @@
 </section>
 
 <section class="section wrap" id="how-it-works">
-  <p class="eyebrow">How it works</p>
+  <div class="ts-kicker">How it works</div>
   <h2>Three steps. One password. Your archive.</h2>
-  <div class="double-rule" aria-hidden="true"></div>
   <ol class="steps">
-    <li>
-      <span class="step-no">01</span>
-      <h3>Select the file</h3>
-      <p>
+    <li class="ts-feature">
+      <span class="ts-feature__index">01</span>
+      <h3 class="ts-feature__title">Select the file</h3>
+      <p class="ts-feature__text">
         Drop it into the web app, pick it from Google Drive™, use
         <em>Open with</em> in Drive, or open a Gmail™ attachment through the
         add-on.
       </p>
     </li>
-    <li>
-      <span class="step-no">02</span>
-      <h3>Enter the password</h3>
-      <p>
+    <li class="ts-feature">
+      <span class="ts-feature__index">02</span>
+      <h3 class="ts-feature__title">Enter the password</h3>
+      <p class="ts-feature__text">
         Use the password you were given. unpassword checks it against the file’s
         own encryption. It does not try alternatives.
       </p>
     </li>
-    <li>
-      <span class="step-no">03</span>
-      <h3>Archive your way</h3>
-      <p>
+    <li class="ts-feature">
+      <span class="ts-feature__index">03</span>
+      <h3 class="ts-feature__title">Archive your way</h3>
+      <p class="ts-feature__text">
         Download the unlocked file, or save it next to the original in Drive.
         Protect it with your account security instead of a sender’s file
         password.
@@ -81,7 +80,7 @@
 
 <section class="section wrap split" id="zero-knowledge">
   <div>
-    <p class="eyebrow">Architecture</p>
+    <div class="ts-kicker">Architecture</div>
     <h2>Zero knowledge, by construction.</h2>
     <p>
       unpassword is a static web app. Its provider hosts files and nothing else.
@@ -97,7 +96,7 @@
         to Google’s APIs. The browser blocks everything else.
       </li>
       <li>
-        Drive access uses the <code>drive.file</code> scope: only files you
+        Drive access uses the <code class="ts-icode">drive.file</code> scope: only files you
         select or that unpassword creates.
       </li>
       <li>
@@ -105,7 +104,7 @@
         password.
       </li>
     </ul>
-    <p><a href="security/">Read the security model</a></p>
+    <p><a class="ts-link" href="security/">Read the security model</a></p>
   </div>
   <figure class="diagram">
     <svg viewBox="0 0 480 400" role="img" aria-labelledby="dg-title dg-desc">
@@ -186,10 +185,10 @@
   </figure>
 </section>
 
-<section class="section-inverse band" id="guardrails">
+<section class="section-alt" id="guardrails">
   <div class="wrap split">
     <div>
-      <p class="eyebrow">Guardrails</p>
+      <div class="ts-kicker">Guardrails</div>
       <h2>Not a cracking tool.</h2>
       <p>
         unpassword exists for files you are entitled to open. It is built to be
@@ -228,11 +227,10 @@
 </section>
 
 <section class="section wrap" id="formats">
-  <p class="eyebrow">Formats</p>
+  <div class="ts-kicker">Formats</div>
   <h2>What unpassword unlocks.</h2>
-  <div class="double-rule" aria-hidden="true"></div>
   <div class="table-wrap">
-    <table>
+    <table class="ts-table">
       <thead>
         <tr>
           <th>Format</th>
@@ -269,30 +267,29 @@
 </section>
 
 <section class="section wrap" id="get-it">
-  <p class="eyebrow">Get it</p>
+  <div class="ts-kicker">Get it</div>
   <h2>Where unpassword runs.</h2>
-  <div class="double-rule" aria-hidden="true"></div>
   <div class="cards">
-    <article class="card">
-      <p class="eyebrow">Web app</p>
+    <article class="ts-panel card">
+      <div class="ts-kicker ts-kicker--plain">Web app</div>
       <h3>In any browser</h3>
       <p>
         Open the app and drop a file. No account needed. Nothing is uploaded.
       </p>
-      <p class="card-foot"><a href="app/">Open the web app</a></p>
+      <p class="card-foot"><a class="ts-link" href="app/">Open the web app</a></p>
     </article>
-    <article class="card">
-      <p class="eyebrow">Google Drive</p>
+    <article class="ts-panel card">
+      <div class="ts-kicker ts-kicker--plain">Google Drive</div>
       <h3>Open with unpassword</h3>
       <p>
         Right-click a protected file in Drive and choose
         <em>Open with → unpassword</em>. The encrypted file goes straight from
         Drive to your browser.
       </p>
-      <p class="card-foot">Requires the <code>drive.file</code> scope</p>
+      <p class="card-foot">Requires the <code class="ts-icode">drive.file</code> scope</p>
     </article>
-    <article class="card">
-      <p class="eyebrow">Gmail</p>
+    <article class="ts-panel card">
+      <div class="ts-kicker ts-kicker--plain">Gmail</div>
       <h3>From an attachment</h3>
       <p>
         The add-on lists protected attachments of the open message and hands the
@@ -308,19 +305,22 @@
 
 <section class="section wrap verify" id="verify">
   <div>
-    <p class="eyebrow">Verify</p>
+    <div class="ts-kicker">Verify</div>
     <h2>Check what you run.</h2>
   </div>
   <div>
     <p>
       Every deployment is built by GitHub Actions from a tagged commit. The
       checksums of all published files are listed in
-      <a href="SHA256SUMS.txt"><code>SHA256SUMS.txt</code></a
+      <a class="ts-link" href="SHA256SUMS.txt"><code class="ts-icode">SHA256SUMS.txt</code></a
       >. Build the same tag yourself, with the same public Google identifiers,
       and compare the <code>app/</code> entries.
     </p>
-    <pre><code>git clone {{REPO}}
-cd unpassword/web &amp;&amp; npm ci &amp;&amp; npm run build
-sha256sum dist/assets/*</code></pre>
+    <div class="ts-code">
+      <div class="ts-code__head"><span class="ts-label">shell</span></div>
+      <pre><code><span><span class="ts-code__k">git</span> clone {{REPO}}
+</span><span><span class="ts-code__k">cd</span> unpassword/web &amp;&amp; <span class="ts-code__k">npm</span> ci &amp;&amp; <span class="ts-code__k">npm</span> run build
+</span><span><span class="ts-code__k">sha256sum</span> dist/assets/*</span></code></pre>
+    </div>
   </div>
 </section>
