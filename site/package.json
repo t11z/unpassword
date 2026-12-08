@@ -1,6 +1,6 @@
 {
   "name": "unpassword-site",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "private": true,
   "description": "Documentation site for unpassword (GitHub Pages, Workspace Marketplace reference).",
   "license": "MIT",
