@@ -6,9 +6,9 @@ unpassword is maintained as an open-source project. Support is provided on a bes
 
 | Topic | Channel |
 |---|---|
-| Bugs, questions, feature requests | [GitHub issues](https://github.com/nullthrone/unpassword/issues) |
-| Security vulnerabilities | [Private security advisory](https://github.com/nullthrone/unpassword/security/advisories/new). Please do not open a public issue. |
-| Privacy requests, everything else | [github@nullthrone.xyz](mailto:github@nullthrone.xyz) |
+| Bugs, questions, feature requests | [GitHub issues](https://github.com/t11z/unpassword/issues) |
+| Security vulnerabilities | [Private security advisory](https://github.com/t11z/unpassword/security/advisories/new). Please do not open a public issue. |
+| Privacy requests, everything else | [alfred@tsprock.dev](mailto:alfred@tsprock.dev) |
 
 Never send us an encrypted file together with its password, and never send us a decrypted file. We do not need either to help you, and we will not ask for them. Describe the file instead: its format, the program that created it, and the exact error message.
 

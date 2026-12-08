@@ -2,7 +2,7 @@
 
 A Google Workspace app that removes the password protection of **Office (DOCX/XLSX/PPTX), PDF files and compressed archives (ZIP)** whose password you already know, for archiving purposes: you can archive them under your own protection (account security, encrypted storage, access policies) instead of a sender's file password.
 
-**Website and documentation:** <https://unpassword.nullthrone.xyz/>. The web app runs at [`/app/`](https://unpassword.nullthrone.xyz/app/).
+**Website and documentation:** <https://unpassword.tsprock.dev/>. The web app runs at [`/app/`](https://unpassword.tsprock.dev/app/).
 
 **Zero-knowledge:** decryption and re-saving happen entirely in your browser. There is no backend. The provider of unpassword never receives your files, your passwords or the decrypted content.
 
@@ -69,7 +69,7 @@ web/            static web app (Vite + TypeScript, no UI framework)
   e2e/          Playwright tests (local mode, Drive mode with mocked APIs, network assertions)
 gmail-addon/    Apps Script Gmail launcher (never decrypts)
 site/           documentation site for GitHub Pages: renders docs/ and the landing page, no JavaScript
-design/         Nullthrone Design System tokens and fonts (self-hosted), the unpassword mark and its PNG renderings
+design/         Deep Field glyph (copied from t11z/deepfield) and the generated favicon, icons, banner and screenshots
 scripts/        fixture generator, cross-check, brand asset renderer, docs drift check
 docs/           security model, privacy policy, terms, support, imprint, deployment setup
 ```

@@ -1,11 +1,11 @@
-// Renders unpassword's PNG brand assets and Marketplace screenshots into
-// design/unpassword/png/. Uses the Playwright Chromium from web/node_modules.
+// Renders unpassword's favicon, PNG brand assets and Marketplace screenshots into
+// design/unpassword/ from the Deep Field glyph and tokens. Uses the Playwright Chromium from web/node_modules.
 //
 //   cd web && npm run build && cd .. && node scripts/render-brand-assets.mjs
 //
 // Set PLAYWRIGHT_CHROMIUM_PATH to use a preinstalled Chromium binary.
 import { createServer } from 'node:http';
-import { mkdirSync, readFileSync, existsSync, statSync } from 'node:fs';
+import { mkdirSync, readFileSync, existsSync, statSync, writeFileSync } from 'node:fs';
 import { createRequire } from 'node:module';
 import { extname, join, normalize } from 'node:path';
 
@@ -14,24 +14,32 @@ const OUT = join(ROOT, 'design/unpassword/png');
 const require = createRequire(join(ROOT, 'web/package.json'));
 const { chromium } = require('@playwright/test');
 
-const INK = '#141317';
-const PAPER = '#F4F2EC';
-const BRASS = '#C09A4B';
-const BRASS_ICON = '#A87E2F'; // --brass-500
+// Every colour, font and component comes from Deep Field (@t11z/deepfield in web/), tint k.
+const DF = join(ROOT, 'web/node_modules/@t11z/deepfield/dist');
+const tokens = JSON.parse(readFileSync(join(DF, 'tokens.json'), 'utf8'));
+const color = (name, theme) => tokens.color.tokens.find((t) => t.name === name).value[theme];
+// Icons sit on white (Marketplace, Drive) and on Gmail's dark theme: the light-theme amber reads on both.
+const ICON = color('tint-k', 'light');
 
-const svg = (file) => readFileSync(join(ROOT, 'design/unpassword', file), 'utf8');
+const glyph = (file) => readFileSync(join(ROOT, 'design/deepfield', file), 'utf8');
 // Fonts inlined as data URIs: pages rendered via setContent may not load file:// URLs.
-const fontsCss = readFileSync(join(ROOT, 'design/nullthrone/tokens/fonts.css'), 'utf8').replace(
-  /url\('\.\.\/fonts\/([^']+)'\)/g,
-  (_, f) => `url('data:font/woff2;base64,${readFileSync(join(ROOT, 'design/nullthrone/fonts', f)).toString('base64')}')`,
-);
+const css = [
+  readFileSync(join(DF, 'tokens.css'), 'utf8').replace(
+    /url\("fonts\/([^"]+)"\)/g,
+    (_, f) => `url('data:font/woff2;base64,${readFileSync(join(DF, 'fonts', f)).toString('base64')}')`,
+  ),
+  readFileSync(join(DF, 'bundle.css'), 'utf8'),
+].join('\n');
 
-function page(width, height, inner, bg = 'transparent') {
-  return `<!doctype html><html><head><style>${fontsCss}
-    html,body{margin:0;width:${width}px;height:${height}px;background:${bg};overflow:hidden}
-    .caps{font-family:'Jost';font-weight:500;text-transform:uppercase}
-  </style></head><body>${inner}</body></html>`;
+function page(width, height, inner, canvas = false) {
+  return `<!doctype html><html data-theme="dark" data-tint="k" data-register="stage"><head><style>${css}
+    html,body{margin:0;width:${width}px;height:${height}px;overflow:hidden}
+    body{background:${canvas ? 'var(--void)' : 'transparent'}}
+  </style></head><body${canvas ? ' class="ts-canvas" style="padding:0"' : ''}>${inner}</body></html>`;
 }
+
+const sized = (file, size, cls = '') =>
+  glyph(file).replace('<svg ', `<svg ${cls ? `class="${cls}" ` : ''}width="${size}" height="${size}" `);
 
 const browser = await chromium.launch(
   process.env.PLAYWRIGHT_CHROMIUM_PATH ? { executablePath: process.env.PLAYWRIGHT_CHROMIUM_PATH } : {},
@@ -47,13 +55,21 @@ async function shot(name, width, height, html) {
   console.log(`  ${name}`);
 }
 
-// Icons: brass mark on a transparent background, as the Marketplace review requires.
-// Brass (an allowed mark colour) stays legible on light and dark surfaces, e.g. Gmail's dark theme.
+// Favicon: the small glyph in amber, light and dark from the tokens.
+writeFileSync(
+  join(ROOT, 'design/unpassword/favicon.svg'),
+  glyph('mark-small.svg').replace(
+    /(<svg[^>]*>)/,
+    `$1<style>svg{color:${color('tint-k', 'light')}}@media (prefers-color-scheme:dark){svg{color:${color('tint-k', 'dark')}}}</style>`,
+  ) + '\n',
+);
+console.log('  favicon.svg');
+
+// Icons: amber glyph on a transparent background, as the Marketplace review requires.
 for (const size of [16, 32, 48, 96, 128]) {
-  const file = size <= 32 ? 'mark-small.svg' : 'mark.svg';
   const pad = Math.max(1, Math.round(size * 0.06));
-  const inner = `<div style="width:${size}px;height:${size}px;color:${BRASS_ICON};display:flex;align-items:center;justify-content:center">
-    ${svg(file).replace('<svg ', `<svg width="${size - 2 * pad}" height="${size - 2 * pad}" `)}</div>`;
+  const inner = `<div style="width:${size}px;height:${size}px;color:${ICON};display:flex;align-items:center;justify-content:center">
+    ${sized(size < 24 ? 'mark-small.svg' : 'mark.svg', size - 2 * pad)}</div>`;
   await shot(`icon-${size}.png`, size, size, page(size, size, inner));
 }
 
@@ -65,12 +81,11 @@ await shot(
   page(
     220,
     140,
-    `<div style="height:140px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;color:${PAPER}">
-      ${svg('mark.svg').replace('<svg ', '<svg width="56" height="56" ')}
-      <div class="caps" style="font-size:13px;letter-spacing:0.22em">unpassword</div>
-      <div style="display:flex;align-items:center;gap:8px"><span style="width:24px;border-top:1px solid ${BRASS}"></span><span class="caps" style="font-size:8px;letter-spacing:0.22em;color:${BRASS}">by Nullthrone</span><span style="width:24px;border-top:1px solid ${BRASS}"></span></div>
+    `<div style="height:140px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:var(--space-3)">
+      ${sized('mark.svg', 56, 'ts-glyph')}
+      <span class="ts-brand" style="font-size:16px">unpassword</span>
     </div>`,
-    INK,
+    true,
   ),
 );
 
@@ -82,17 +97,17 @@ await shot(
   page(
     1200,
     630,
-    `<div style="height:630px;display:grid;grid-template-columns:1fr 360px;align-items:center;padding:0 88px;color:${PAPER}">
+    `<div style="height:630px;display:grid;grid-template-columns:1fr 300px;align-items:center;padding:0 80px">
       <div>
-        <div class="caps" style="font-size:18px;letter-spacing:0.22em;color:${BRASS};margin-bottom:24px">Open source · Zero knowledge · by Nullthrone</div>
-        <div style="font-family:'Jost';font-weight:500;font-size:72px;line-height:1.08;margin-bottom:28px">Remove passwords<br>you already know.</div>
-        <div style="font-family:'Public Sans';font-size:26px;color:#B6B3B8">PDF · Office · ZIP, decrypted in your browser.</div>
+        <div class="ts-kicker" style="margin-bottom:var(--space-5);font-size:18px;line-height:24px">Open source · Zero knowledge</div>
+        <div style="font:300 66px/1.1 var(--font-display);letter-spacing:-.015em;color:var(--ink);margin-bottom:var(--space-6)">Remove passwords<br>you already know.</div>
+        <div style="font:400 26px/1.4 var(--font-body);color:var(--muted)">PDF · Office · ZIP, decrypted in your browser.</div>
       </div>
-      <div style="display:flex;justify-content:center;border-left:1px solid #3A3740;height:380px;align-items:center">
-        ${svg('mark.svg').replace('<svg ', '<svg width="240" height="240" ')}
+      <div style="display:flex;justify-content:center;border-left:1px solid var(--line);height:380px;align-items:center">
+        ${sized('mark.svg', 220, 'ts-glyph')}
       </div>
     </div>`,
-    INK,
+    true,
   ),
 );
 
@@ -111,7 +126,7 @@ if (!existsSync(join(dist, 'index.html'))) {
   }).listen(0);
   const url = `http://localhost:${server.address().port}/`;
   const fixtures = join(ROOT, 'web/tests/fixtures');
-  const ctx = await browser.newContext({ viewport: { width: 1280, height: 800 }, locale: 'en-US', colorScheme: 'light' });
+  const ctx = await browser.newContext({ viewport: { width: 1280, height: 800 }, locale: 'en-US', colorScheme: 'dark' });
   const p = await ctx.newPage();
   await p.goto(url);
   await p.evaluate(() => document.fonts.ready);

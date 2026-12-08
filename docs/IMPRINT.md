@@ -8,12 +8,12 @@ Am Kleikamp 26
 Germany
 
 **Contact / Kontakt**
-Email: [github@nullthrone.xyz](mailto:github@nullthrone.xyz)
+Email: [alfred@tsprock.dev](mailto:alfred@tsprock.dev)
 
 **Responsible for the content / Verantwortlich für den Inhalt nach § 18 Abs. 2 MStV**
 Thomas Sprock, address as above.
 
-unpassword is an open-source project published under the Nullthrone name. It is free of charge and not a commercial offering.
+unpassword is a personal open-source project of Thomas Sprock. It is free of charge and not a commercial offering.
 
 ## Liability for links
 

@@ -1,6 +1,7 @@
 const de = {
   title: 'unpassword',
-  byline: 'by Nullthrone',
+  docs: 'Dokumentation',
+  nav: 'Navigation',
   eyebrow: 'Open Source · Zero Knowledge',
   headline: 'Passwörter entfernen, die du schon kennst.',
   links: { privacy: 'Datenschutz', security: 'Sicherheit', terms: 'Nutzungsbedingungen', imprint: 'Impressum' },
@@ -74,7 +75,8 @@ type Strings = typeof de;
 
 const en: Strings = {
   title: 'unpassword',
-  byline: 'by Nullthrone',
+  docs: 'Documentation',
+  nav: 'Navigation',
   eyebrow: 'Open Source · Zero Knowledge',
   headline: 'Remove passwords you already know.',
   links: { privacy: 'Privacy', security: 'Security', terms: 'Terms', imprint: 'Imprint' },

@@ -9,7 +9,25 @@ import { t } from '../i18n';
 import type { UnlockOutcome } from '../protocol';
 import { UnlockFailed, Unlocker } from '../unlocker';
 import { clear, h } from './dom';
-import { mark } from './mark';
+import { calloutIcon, checkIcon, mark } from './mark';
+
+const REPO = 'https://github.com/t11z/unpassword';
+
+/** Deep Field checkbox: native input, drawn box, label text. */
+function checkbox(input: HTMLInputElement, label: string): HTMLElement {
+  return h('label', { class: 'ts-check' }, input, h('span', { class: 'ts-check__box' }, checkIcon()), label);
+}
+
+/** Deep Field callout in the tone of the message. */
+function callout(tone: 'ok' | 'alert' | 'note', text: string): HTMLElement {
+  const cls = tone === 'note' ? 'ts-callout' : `ts-callout ts-callout--${tone}`;
+  return h(
+    'div',
+    { class: cls, role: tone === 'alert' ? 'alert' : 'note' },
+    h('span', { class: 'ts-callout__icon' }, calloutIcon(tone === 'alert')),
+    h('span', {}, text),
+  );
+}
 
 interface Source {
   name: string;
@@ -26,7 +44,7 @@ export class App {
   private cooldownTimer: number | undefined;
 
   constructor(root: HTMLElement) {
-    this.main = h('main', { class: 'card' });
+    this.main = h('main', { class: 'ts-panel work' });
     root.append(this.banner(), h('div', { class: 'container' }, this.header(), this.main), this.footer());
   }
 
@@ -42,21 +60,17 @@ export class App {
 
   // ---------------------------------------------------------------- layout
 
-  /** Inverse brand band: mark, wordmark, byline. */
+  /** Top bar: Deep Field glyph and product name, links to the documentation. */
   private banner(): HTMLElement {
     return h(
       'header',
-      { class: 'band' },
+      { class: 'ts-topbar ts-topbar--linksend container' },
+      h('a', { class: 'ts-brand', href: '../', 'aria-label': t.title }, mark(18), t.title),
       h(
-        'div',
-        { class: 'band-inner' },
-        h(
-          'a',
-          { class: 'brand', href: '../', 'aria-label': t.title },
-          mark(26),
-          h('span', { class: 'wordmark' }, t.title),
-        ),
-        h('span', { class: 'byline' }, t.byline),
+        'nav',
+        { class: 'ts-topbar__links', 'aria-label': t.nav },
+        h('a', { class: 'ts-topbar__link', href: '../' }, t.docs),
+        h('a', { class: 'ts-topbar__link', href: REPO, rel: 'noopener' }, t.source),
       ),
     );
   }
@@ -65,8 +79,8 @@ export class App {
     return h(
       'section',
       { class: 'intro' },
-      h('p', { class: 'eyebrow' }, t.eyebrow),
-      h('h1', {}, t.headline),
+      h('div', { class: 'ts-kicker' }, t.eyebrow),
+      h('h1', { class: 'headline' }, t.headline),
       h('p', { class: 'tagline' }, t.tagline),
       h(
         'ul',
@@ -84,14 +98,22 @@ export class App {
       ['../security/', t.links.security],
       ['../terms/', t.links.terms],
       ['../imprint/', t.links.imprint],
-      ['https://github.com/nullthrone/unpassword', t.source],
+      [REPO, t.source],
     ];
     return h(
       'footer',
       { class: 'container' },
-      h('div', { class: 'double-rule', 'aria-hidden': 'true' }),
-      h('details', {}, h('summary', {}, t.privacyTitle), h('ul', {}, ...t.privacy.map((p) => h('li', {}, p)))),
-      h('nav', { class: 'footer-links' }, ...links.map(([href, label]) => h('a', { href, rel: 'noopener' }, label))),
+      h(
+        'details',
+        { class: 'ts-disc' },
+        h('summary', {}, t.privacyTitle),
+        h('div', { class: 'ts-disc__body' }, h('ul', {}, ...t.privacy.map((p) => h('li', {}, p)))),
+      ),
+      h(
+        'nav',
+        { class: 'footer-links' },
+        ...links.map(([href, label]) => h('a', { class: 'ts-link ts-link--quiet', href, rel: 'noopener' }, label)),
+      ),
     );
   }
 
@@ -107,9 +129,9 @@ export class App {
     const drop = h(
       'label',
       { class: 'dropzone', for: 'file' },
-      h('strong', {}, t.chooseLocal),
+      h('span', { class: 'ts-btn ts-btn--primary' }, t.chooseLocal),
       h('span', {}, t.dropHint),
-      h('span', { class: 'muted' }, t.formats),
+      h('span', { class: 'ts-label' }, t.formats),
     );
     drop.addEventListener('dragover', (e) => {
       e.preventDefault();
@@ -124,11 +146,15 @@ export class App {
     });
 
     clear(this.main);
-    if (message) this.main.append(h('p', { class: 'notice error', role: 'alert' }, message));
+    if (message) this.main.append(callout('alert', message));
     this.main.append(input, drop);
     if (driveEnabled) {
       this.main.append(
-        h('button', { type: 'button', class: 'secondary', onclick: () => void this.pickFromDrive() }, t.chooseDrive),
+        h(
+          'div',
+          { class: 'actions' },
+          h('button', { type: 'button', class: 'ts-btn', onclick: () => void this.pickFromDrive() }, t.chooseDrive),
+        ),
       );
     }
   }
@@ -181,9 +207,9 @@ export class App {
     return h(
       'div',
       { class: 'file' },
-      h('span', { class: 'badge' }, s.format ? t.type[s.format] : '?'),
+      h('span', { class: 'ts-chip' }, s.format ? t.type[s.format] : '?'),
       h('span', { class: 'name', title: s.name }, s.name),
-      h('span', { class: 'muted' }, formatSize(s.data.length)),
+      h('span', { class: 'size' }, formatSize(s.data.length)),
     );
   }
 
@@ -191,6 +217,7 @@ export class App {
     const s = this.source!;
     const status = h('p', { class: 'status', role: 'status', 'aria-live': 'polite' });
     const pw = h('input', {
+      class: 'ts-input__el',
       type: 'password',
       id: 'password',
       name: 'unpassword-current-password',
@@ -200,17 +227,23 @@ export class App {
       required: true,
     });
     const attest = h('input', { type: 'checkbox', id: 'attest', required: true });
-    const submit = h('button', { type: 'submit', class: 'accent' }, t.submit);
+    const submit = h('button', { type: 'submit', class: 'ts-btn ts-btn--primary' }, t.submit);
+    const pdf = s.format === 'pdf';
     const form = h(
       'form',
-      { class: 'unlock', novalidate: false },
-      h('label', { for: 'password', class: 'field' }, t.password),
-      pw,
-      s.format === 'pdf' ? h('p', { class: 'hint muted' }, t.passwordHint) : null,
-      h('label', { class: 'check' }, attest, h('span', {}, t.attest)),
-      submit,
+      { class: 'unlock ts-stack', novalidate: false },
+      h(
+        'div',
+        { class: 'ts-field' },
+        h('label', { for: 'password', class: 'ts-field__label' }, t.password),
+        h('div', { class: 'ts-input' }, pw),
+        pdf ? h('div', { id: 'password-hint', class: 'ts-field__hint' }, t.passwordHint) : null,
+      ),
+      checkbox(attest, t.attest),
+      h('div', { class: 'actions' }, submit),
       status,
     );
+    if (pdf) pw.setAttribute('aria-describedby', 'password-hint');
 
     form.addEventListener('submit', async (e) => {
       e.preventDefault();
@@ -285,15 +318,19 @@ export class App {
     const actions = h(
       'div',
       { class: 'actions' },
-      h('button', { type: 'button', class: 'accent', onclick: () => this.download(name, mime) }, t.download),
+      h(
+        'button',
+        { type: 'button', class: 'ts-btn ts-btn--primary', onclick: () => this.download(name, mime) },
+        t.download,
+      ),
     );
     let trashRow: HTMLElement | null = null;
 
     if (s.drive && driveEnabled) {
       const drive = s.drive;
       const trashBox = h('input', { type: 'checkbox', id: 'trash' });
-      trashRow = h('label', { class: 'check' }, trashBox, h('span', {}, t.trashOriginal));
-      const save = h('button', { type: 'button', class: 'secondary' }, t.saveDrive);
+      trashRow = checkbox(trashBox, t.trashOriginal);
+      const save = h('button', { type: 'button', class: 'ts-btn' }, t.saveDrive);
       save.addEventListener('click', async () => {
         save.disabled = true;
         status.className = 'status';
@@ -309,7 +346,7 @@ export class App {
           const link = `https://drive.google.com/file/d/${encodeURIComponent(file.id)}/view`;
           status.replaceChildren(
             `${inParent ? t.saved : t.savedRoot} ${file.name} – `,
-            h('a', { href: link, target: '_blank', rel: 'noopener' }, t.openInDrive),
+            h('a', { class: 'ts-link', href: link, target: '_blank', rel: 'noopener' }, t.openInDrive),
           );
         } catch (e) {
           console.warn(e);
@@ -324,8 +361,8 @@ export class App {
     clear(this.main);
     this.main.append(
       this.fileSummary(),
-      h('p', { class: 'notice success' }, t.done[r.mode]),
-      ...r.warnings.map((w) => h('p', { class: 'notice warning' }, t.warning[w])),
+      callout('ok', t.done[r.mode]),
+      ...r.warnings.map((w) => callout('note', t.warning[w])),
       actions,
     );
     if (trashRow) this.main.append(trashRow);
@@ -344,7 +381,11 @@ export class App {
   // ---------------------------------------------------------------- helpers
 
   private anotherButton(): HTMLElement {
-    return h('button', { type: 'button', class: 'link', onclick: () => this.renderPick() }, t.another);
+    return h(
+      'div',
+      { class: 'actions' },
+      h('button', { type: 'button', class: 'ts-btn ts-btn--ghost', onclick: () => this.renderPick() }, t.another),
+    );
   }
 
   private busy(text: string): void {
